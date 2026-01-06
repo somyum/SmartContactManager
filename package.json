@@ -1,0 +1,13 @@
+{
+  "name": "smart-contact-manager",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "backend": "mvnw.cmd spring-boot:run",
+    "frontend": "cd frontend && npm start",
+    "install-all": "cd frontend && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
