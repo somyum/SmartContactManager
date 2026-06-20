@@ -22,7 +22,7 @@ public class DataInitializer {
     @Bean
     CommandLineRunner init(UserRepository userRepository, ContactRepository contactRepository, PasswordEncoder encoder) {
         return args -> {
-            // Create admin user if doesn't exist
+            
             userRepository.findByEmail("admin@scm.test").ifPresentOrElse(
                 u -> log.info("Admin user already exists: {}", u.getEmail()),
                 () -> {
@@ -34,7 +34,7 @@ public class DataInitializer {
                     User savedAdmin = userRepository.save(admin);
                     log.info("Created admin user: {} / password: password", savedAdmin.getEmail());
                     
-                    // Create sample contacts for admin
+                    
                     Contact c1 = new Contact();
                     c1.setName("John Doe");
                     c1.setEmail("john@example.com");
